@@ -474,4 +474,16 @@ footer p {
   div.griglia-materie {
     grid-template-columns: 1fr;
   }
+  
+  h1 {
+        font-size: 32px;
+  }
+}
+/* Rende la tabella scorrevole su schermi stretti */
+@media (max-width: 700px) {
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
 }
