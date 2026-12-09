@@ -1,0 +1,451 @@
+/* 1. RESET e IMPOSTAZIONI GLOBALI
+   Regola didattica adottata in tutto il foglio di stile:
+   - rem -> per testi, spaziature, dimensioni e angoli arrotondati
+   - px  -> per bordi, ombre e micro-spostamenti al pixel
+/* 
+
+/* Azzera margini e padding predefiniti del browser e include i bordi nel calcolo delle dimensioni */
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Attiva lo scorrimento fluido quando si clicca su un link interno (#sezione) *
+html {
+    scroll-behavior: smooth;
+}
+
+/* Stile base dell'intera pagina: font di sistema leggibile e sfondo rosa pastello */
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #fce7f3;  /* rosa chiaro */
+    color: #181014;             /* nero caldo  */
+    line-height: 1.6;
+}
+
+/* Evita che la navbar fissa copra i titoli quando si clicca un link interno */
+section,
+article {
+  scroll-margin-top: 5.5rem;
+}
+
+/* 2. BARRA DI NAVIGAZIONE (NAV) */
+
+/* Barra fissa in alto con doppio bordo rosa acceso e bagliore interno confinato */
+/* Barra di navigazione scura ad alto contrasto */
+nav {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline; /* Allinea automaticamente la base delle lettere */
+    z-index: 100;
+
+    background-color: #181014;        /* nero caldo */
+    padding: 1rem 2rem;         
+    border-top: 3px solid #ec4899;    /* rosa acceso */
+    border-bottom: 3px solid #ec4899; /* rosa acceso */
+    box-shadow:
+        inset 0 4px 6px -4px rgba(244, 114, 182, 0.7),
+        inset 0 -4px 6px -4px rgba(244, 114, 182, 0.7);
+    line-height: 1;
+}
+
+/* Nome e classe dello studente a sinistra nella navbar */
+nav strong {
+    display: inline-block;
+    padding: 0.45rem 0;     /* Stesso identico padding verticale dei link */
+    color: #f472b6;       /* rosa medio luminoso e morbido */
+    font-size: 1.25rem;     /* 20px */
+}
+
+/* Lista orizzontale dei link di navigazione */
+nav ul {
+    display: flex;
+    align-items: baseline;  /* Allinea la base di tutti i 4 link tra loro */
+    gap: 1.5rem;            /* 24px tra un link e l'altro */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Stile base dei link nella navbar */
+nav a {
+    display: inline-block;
+    padding: 0.45rem 0;       /* Stesso padding verticale del titolo e del pulsante CTA */
+    color: #fdf2f8;         /* bianco caldo rosato */
+    text-decoration: none;
+    font-size: 0.9375rem;     /* 15px */
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+/* Cambio colore al passaggio del mouse */
+nav a:hover {
+    color: #f472b6;         /* rosa confetto luminoso */
+}
+
+/* Evidenzia con una sottolineatura rosa la pagina attualmente aperta */
+nav a.attivo {
+    color: #f472b6;
+    border-bottom: 2px solid #ec4899;
+}
+
+/* Stile per pulsante CTA (Call To Action) nella vavbar */
+nav a.cta {
+    background-color: #9d174d;    /* lampone profondo */
+    color: #fdf2f8;
+    padding: 0.45rem 1.2rem;        /* Stesso 0.45rem sopra/sotto */
+    border-radius: 0.375rem;        /* 6px */
+    transition: all 0.25s ease;
+}
+
+/* Effetto luminoso al passaggio del mouse sul pulsante CTA */
+nav a.cta:hover {
+    background-color: #fce7f3; /* rosa chiaro */
+    color: #181014;
+    box-shadow:
+        0 0 10px rgba(255, 20, 147, 0.8),
+        0 0 22px rgba(157, 23, 77, 0.7);
+}
+
+/* 3. INTESTAZIONE PRINCIPALE (HEADER) */
+
+/* Intestazione a forte impatto che sfuma dal nero caldo al lampone profondo con gradiente verticale */
+header {
+    text-align: center;
+    padding: 3.75rem 1.25rem 3.125rem;      /* 60px 20px 50px */
+    background: linear-gradient(to bottom in oklab, #181014 50%, #831843 70%, #be185d 85%, #f472b6 100%);
+    color: #fdf2f8;
+    border-bottom: 3px solid #ec4899;     /* rosa acceso */
+    box-shadow: 0 6px 12px -6px rgba(236, 72, 153, 0.75);
+    margin-bottom: 2.5rem;                  /* 40px */
+}
+
+/* Badge arrotondato nell'header */
+header h4 {
+    display: inline-block;
+    background-color: rgba(236, 72, 153, 0.2); 
+    color: #fdf2f8;
+    padding: 0.375rem 1rem;     /* 6px 16px */
+    border-radius: 62.4375rem;  /* 999px: angoli completamente arrotondati */
+    font-size: 0.8125rem;       /* 13px */
+    font-weight: 600;
+    border: 1.5px solid #f472b6;                 
+    box-shadow: 0 0 12px rgba(244, 114, 182, 0.35); 
+    margin-bottom: 0.9375rem;   /* 15px */
+    text-transform: none;
+}
+
+/* Titolo principale con dimensione fluida che si adatta allo schermo */
+h1 {
+    font-size: clamp(1.85rem, 4vw, 2.625rem);          /* 42px */
+    /* vw (Viewport Width) è la larghezza della finestra del browser. 1vw corrisponde all'1% della larghezza totale dello schermo visibile */
+    line-height: 1.2;
+    margin: 0 0 0.9375rem 0;                          /* 15px */
+    color: #f472b6;
+    text-shadow: 0 0 24px rgba(236, 72, 153, 0.5);
+}
+
+/* Sottotitolo / descrizione nell'header */
+header p {
+    color: #fce7f3;
+    font-size: 1.1rem;
+    max-width: 46.875rem;   /* 750px */
+    margin: 0 auto;
+}
+
+/* 4. CONTENUTO PRINCIPALE E TIPOGRAFIA */
+
+/* Contenitore centrale che limita la larghezza massima per facilitare la lettura */
+main {
+    max-width: 68.75rem;    /* 1100px */
+    margin: 0 auto; 
+    padding: 1.25rem;       /* 20px */
+}
+
+/* Spazio verticale tra una sezione e la successiva */
+section {
+    margin-bottom: 3.125rem; /* 50px */
+}
+
+/* Titoli di sezione con barra verticale fucsia a sinistra */
+h2 {
+    font-size: 1.625rem;      /* 26px */
+    color: #181014;
+    margin-bottom: 1.5625rem; /* 25px */
+    border-left: 4px solid #db2777;
+    padding-left: 0.75rem;    /* 12px */
+}
+
+/* Titoli interni alle schede */
+h3 {
+    font-size: 1.25rem;      /* 20px */
+    color: #181014;
+    margin-bottom: 0.625rem; /* 10px */
+}
+
+/* Colore morbido per i paragrafi di testo */
+p {
+    color: #3d2c35;
+    margin-bottom: 1.25rem;     /* 20px sotto i paragrafi */
+}
+
+/* Elenchi puntati solo dentro il contenuto principale (non tocca nav ul) */
+main ul {
+    padding-left: 1.25rem;   /* 20px */
+    color: #3d2c35;
+    margin-top: 0.625rem;    /* 10px */
+}
+
+main li {
+    margin-bottom: 0.5rem;   /* 8px */
+}
+
+/* 5. SCHEMA VISIVO INTERATTIVO DEL FILO CONDUTTORE */
+
+/* Contenitore scuro orizzontale con le 4 tappe del percorso */
+div.schema-percorso {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;               /* 12px */
+    background-color: #181014;  /* nero caldo come nav e footer */
+    border: 2px solid #ec4899;  /* rosa acceso */
+    border-radius: 0.75rem;     /* 12px */
+    padding: 1.5rem;            /* 24px */
+    margin-top: 1.5rem;         /* 24px */
+    box-shadow: 0 8px 20px rgba(219, 39, 119, 0.28);
+}
+
+/* Singola tappa cliccabile dello schema */
+a.tappa {
+    flex: 1;
+    display: block;
+    text-decoration: none;
+    background-color: #2b1622;      /* prugna scuro morbido */
+    border: 1.5px solid #f472b6;
+    border-radius: 0.5rem;          /* 8px */
+    padding: 1rem;                  /* 16px */
+    text-align: center;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Effetto sollevamento al passaggio del mouse sulla tappa */
+a.tappa:hover {
+    transform: translateY(-4px);
+    border-color: #ec4899;
+    box-shadow: 0 6px 16px rgba(236, 72, 153, 0.45);
+}
+
+/* Numero e nome della materia in alto nella tappa (es. 01 • FISICA) */
+a.tappa span {
+    display: block;
+    color: #f472b6;
+    font-size: 0.9375rem;       /* 15px */
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+    margin-bottom: 0.35rem;
+}
+
+/* Titolo del nucleo tematico nella tappa */
+a.tappa strong {
+    display: block;
+    color: #fdf2f8;
+    font-size: 1.05rem;
+    margin-bottom: 0.35rem;
+}
+
+/* Breve descrizione nella tappa */
+a.tappa p {
+    color: #fce7f3;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+/* Freccia di collegamento tra una tappa e la successiva */
+div.freccia {
+    color: #ec4899;
+    font-size: 1.5rem;          /* 24px */
+    font-weight: 800;
+}
+
+/* 6. GRIGLIA E SCHEDE MATERIE (ARTICLE) */
+
+/* Griglia simmetrica a 2 colonne (2 schede per riga) */
+div.griglia-materie {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 colonne uguali per riga */
+    gap: 1.5rem;                           /* 24px */
+}
+
+/* Singola scheda bianca con bordo nero e alone sfumato fucsia */
+article {
+    background-color: #ffffff;
+    border: 2px solid #181014;
+    border-radius: 0.75rem;    /* 12px */
+    padding: 1.5rem;           /* 24px */
+    margin-bottom: 1.25rem;    /* 20px */
+    box-shadow: 0 8px 20px rgba(219, 39, 119, 0.22);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* Sollevamento morbido e intensificazione dell'alone al passaggio del mouse */
+article:hover {
+    transform: translateY(-4px);
+    border-color: #db2777;
+    box-shadow: 0 14px 28px rgba(219, 39, 119, 0.38);
+}
+
+/* Etichetta categoria con sottolineatura sfumata (più piena fino alla fine) */
+article h4 {
+    display: inline-block;
+    color: #db2777;              /* fucsia vivo */
+    font-size: 1rem;             /* 16px */
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06rem;
+    padding-bottom: 0.35rem;
+    margin-bottom: 0.875rem;
+    background-image: linear-gradient(to right, #db2777 0%, #f472b6 80%, rgba(244, 114, 182, 0.2) 100%);
+    background-size: 100% 2px;
+    background-repeat: no-repeat;
+    background-position: bottom left;
+}
+
+/* Paragrafo introduttivo dentro ogni scheda: dà respiro prima dell'elenco puntato */
+article p {
+    margin-bottom: 0.75rem; /* 12px prima dell'elenco puntato dentro le schede */
+}
+
+/* 7. TABELLA RIASSUNTIVA */
+
+/* Tabella morbida con bordi arrotondati e alone sfumato */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: #ffffff;
+    border: 2px solid #181014;        /* stesso bordo nero caldo di article */
+    border-radius: 0.75rem;             /* 12px */
+    overflow: hidden;
+    margin-top: 0.625rem;               /* 10px */
+    box-shadow: 0 8px 20px rgba(219, 39, 119, 0.22); /* stesso alone di article */
+}
+
+/* Intestazione tabella */
+thead {
+    background-color: #181014;
+}
+
+/* Spaziatura e griglia interna morbida per tutte le celle */
+th, td {
+    border-bottom: 1px solid #fbcfe8; /* griglia interna rosa pastello morbida */
+    border-right: 1px solid #fbcfe8;
+    padding: 0.75rem 0.9375rem;         /* 12px 15px */
+    text-align: left;
+}
+
+/* Celle intestazione: riquadro interno fucsia + linea nera sottostante */
+th {
+    background-color: transparent;
+    color: #f472b6;
+    border-right: 2px solid #ec4899;
+    border-top: 2px solid #ec4899;
+    border-bottom: 2px solid #ec4899;
+    box-shadow: 0 2px 0 #181014;
+}
+
+/* Arrotonda l'angolo superiore sinistro del riquadro fucsia */
+th:first-child {
+    border-left: 2px solid #ec4899;
+    border-top-left-radius: 0.625rem;  /* 10px: segue esattamente la curva del bordo esterno */
+}
+
+/* Chiude e arrotonda l'angolo superiore destro del riquadro fucsia */
+th:last-child {
+    border-right: 2px solid #ec4899;
+    border-top-right-radius: 0.625rem; /* 10px: segue esattamente la curva del bordo esterno */
+}
+
+/* Elimina i bordi esterni superflui sulle celle dati ai margini */
+td:last-child {
+    border-right: none;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+td {
+    color: #3d2c35;
+}
+
+/* 8. IMMAGINI (SE USATE IN FUTURO) */
+/* Immagine */
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.75rem;   /* 12px */
+    border: 2px solid #181014;
+    margin-top: 1.5625rem;    /* 25px */
+    box-shadow: 6px 6px 0px #db2777;
+}
+
+/* 9. PIÈ DI PAGINA (FOOTER) */
+/* Piè di pagina scuro coordinato alla barra di navigazione */
+footer {
+    text-align: center;
+    padding: 1.5625rem 2rem;         /* 25px sopra/sotto, 32px ai lati come nav */
+    background-color: #181014;       /* nero caldo */
+    border-top: 3px solid #ec4899;   /* rosa acceso come nav */
+    border-bottom: 3px solid #ec4899;/* rosa acceso come nav */
+    box-shadow:
+        inset 0 4px 6px -4px rgba(244, 114, 182, 0.7),
+        inset 0 -4px 6px -4px rgba(244, 114, 182, 0.7);
+    color: #f472b6;
+    margin-top: 2.5rem;              /* 40px */
+}
+
+footer p {
+    color: #f472b6;
+    font-weight: 600;
+    font-size: 0.875rem;    /* 14px */
+    margin-bottom: 0;       /* nessuno spazio extra nel piè di pagina */
+}
+
+/* 10. ADATTAMENTO SMARTPHONE E TABLET (MEDIA QUERY) Sotto i 768px (48rem) impila gli elementi in una colonna */
+/* Su smartphone le tappe si dispongono in verticale */
+@media (max-width: 48rem) {
+  nav {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  div.schema-percorso {
+    flex-direction: column;
+  }
+
+  div.tappa {
+    width: 100%;
+  }
+
+  div.freccia {
+    transform: rotate(90deg);
+  }
+
+  div.griglia-materie {
+    grid-template-columns: 1fr;
+  }
+}
