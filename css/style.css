@@ -417,6 +417,32 @@ footer p {
     margin-bottom: 0;       /* nessuno spazio extra nel piè di pagina */
 }
 
+/* Pulsante fisso Torna su (versione compatta) */
+.torna-su {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 34px;
+    height: 34px;
+    background-color: #ec4899;
+    color: #0f172a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s, background-color 0.2s;
+    z-index: 99;
+}
+
+.torna-su:hover {
+    transform: translateY(-4px);
+    background-color: #ec4899;
+}
+
 /* 10. ADATTAMENTO SMARTPHONE E TABLET (MEDIA QUERY) Sotto i 768px (48rem) impila gli elementi in una colonna */
 /* Su smartphone le tappe si dispongono in verticale */
 @media (max-width: 48rem) {
