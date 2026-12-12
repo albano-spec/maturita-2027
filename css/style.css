@@ -117,6 +117,7 @@ nav a.cta:hover {
 header {
     text-align: center;
     padding: 3.75rem 1.25rem 3.125rem;      /* 60px 20px 50px */
+    background: linear-gradient(to bottom, #181014 50%, #831843 70%, #be185d 85%, #f472b6 100%);
     background: linear-gradient(to bottom in oklab, #181014 50%, #831843 70%, #be185d 85%, #f472b6 100%);
     color: #fdf2f8;
     border-bottom: 3px solid #ec4899;     /* rosa acceso */
