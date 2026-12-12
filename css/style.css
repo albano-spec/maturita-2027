@@ -438,7 +438,7 @@ footer p {
     width: 34px;
     height: 34px;
     background-color: #ec4899;
-    color: #0f172a;
+    color: #181014;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -453,7 +453,7 @@ footer p {
 
 .torna-su:hover {
     transform: translateY(-4px);
-    background-color: #ec4899;
+    background-color: #f472b6;
 }
 
 /* 10. ADATTAMENTO SMARTPHONE E TABLET (MEDIA QUERY) Sotto i 768px (48rem) impila gli elementi in una colonna */
