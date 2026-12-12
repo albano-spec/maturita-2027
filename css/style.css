@@ -483,6 +483,7 @@ footer p {
   }
 
   div.freccia {
+    align-self: center; 
     transform: rotate(90deg);
   }
 
@@ -490,13 +491,7 @@ footer p {
     grid-template-columns: 1fr;
   }
   
-  h1 {
-        font-size: 32px;
-  }
-}
-/* Rende la tabella scorrevole su schermi stretti */
-@media (max-width: 700px) {
-    table {
+  table {
         display: block;
         overflow-x: auto;
         white-space: nowrap;
