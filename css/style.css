@@ -296,6 +296,11 @@ article {
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
+/* Azzera il margine inferiore dentro la griglia perché ci pensa già il gap */
+div.griglia-materie article {
+    margin-bottom: 0;
+}
+
 /* Sollevamento morbido e intensificazione dell'alone al passaggio del mouse */
 article:hover {
     transform: translateY(-4px);
