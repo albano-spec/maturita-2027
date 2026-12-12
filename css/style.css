@@ -189,7 +189,7 @@ h3 {
 }
 
 /* Colore morbido per i paragrafi di testo */
-p {
+main p {
     color: #3d2c35;
     margin-bottom: 1.25rem;     /* 20px sotto i paragrafi */
 }
