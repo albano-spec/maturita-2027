@@ -11,7 +11,7 @@
     padding: 0;
 }
 
-/* Attiva lo scorrimento fluido quando si clicca su un link interno (#sezione) *
+/* Attiva lo scorrimento fluido quando si clicca su un link interno (#sezione) */
 html {
     scroll-behavior: smooth;
 }
