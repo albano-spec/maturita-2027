@@ -474,9 +474,11 @@ footer p {
 
   div.schema-percorso {
     flex-direction: column;
+    align-items: stretch; 
   }
 
-  div.tappa {
+  a.tappa {
+    flex: none;
     width: 100%;
   }
 
