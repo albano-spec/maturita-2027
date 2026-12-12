@@ -265,6 +265,7 @@ a.tappa p {
     color: #fce7f3;
     font-size: 0.85rem;
     line-height: 1.4;
+    margin-bottom: 0;
 }
 
 /* Freccia di collegamento tra una tappa e la successiva */
