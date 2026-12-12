@@ -392,6 +392,11 @@ td {
     color: #3d2c35;
 }
 
+/* Leggera alternanza di colore sulle righe pari per facilitare la lettura */
+tbody tr:nth-child(even) {
+    background-color: #fdf2f8;
+}
+
 /* 8. IMMAGINI (SE USATE IN FUTURO) */
 /* Immagine */
 img {
