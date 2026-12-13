@@ -93,10 +93,26 @@ nav a.attivo {
     border-bottom: 2px solid #ec4899;
 }
 
+/* Evidenzia in rosa il link per tornare alla Home quando si è nelle pagine secondarie */
+nav a.link-home {
+    color: #f472b6;         /* rosa confetto luminoso */
+}
+
+nav a.link-home:hover {
+    color: #fce7f3;         /* si illumina ulteriormente al passaggio del mouse */
+}
+
+/* Separatore verticale prima delle pagine fondamentali (FSL e Civica) */
+nav li.gruppo-pagine {
+    border-left: 2px solid #ec4899; /* filetto rosa semitrasparente */
+    padding-left: 1.5rem;                               /* stesso spazio del gap */
+}
+
 /* Stile per pulsante CTA (Call To Action) nella vavbar */
 nav a.cta {
     background-color: #9d174d;    /* lampone profondo */
     color: #fdf2f8;
+    border: 1.5px solid #f472b6;    /* bordo sottile rosa luminoso */
     padding: 0.45rem 1.2rem;        /* Stesso 0.45rem sopra/sotto */
     border-radius: 0.375rem;        /* 6px */
     transition: all 0.25s ease;
@@ -106,9 +122,18 @@ nav a.cta {
 nav a.cta:hover {
     background-color: #fce7f3; /* rosa chiaro */
     color: #181014;
+    border-color: #fce7f3;
     box-shadow:
         0 0 10px rgba(255, 20, 147, 0.8),
         0 0 22px rgba(157, 23, 77, 0.7);
+}
+
+/* Evidenzia il pulsante quando ti trovi dentro la relativa pagina */
+nav a.cta.attivo {
+    background-color: #fce7f3;
+    color: #181014;
+    border-color: #fce7f3;
+    border-bottom: none;
 }
 
 /* 3. INTESTAZIONE PRINCIPALE (HEADER) */
@@ -456,7 +481,63 @@ footer p {
     background-color: #f472b6;
 }
 
-/* 10. ADATTAMENTO SMARTPHONE E TABLET (MEDIA QUERY) Sotto i 768px (48rem) impila gli elementi in una colonna */
+/* 10. FINESTRA MODALE DI BENVENUTO (POPUP) */
+.popup-sfondo {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(24, 16, 20, 0.7);    /* velo scuro leggero per far risaltare il rosa */
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 1.25rem;
+}
+
+.popup-box {
+    background-color: #fce7f3;                  /* rosa chiaro luminoso come lo sfondo del sito */
+    border: 2px solid #db2777;                  /* bordo fucsia vivo */
+    border-radius: 0.75rem;
+    padding: 2.5rem 2.25rem;                    /* più aria interna per non sembrare piena */
+    max-width: 30rem;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 12px 32px rgba(219, 39, 119, 0.35); /* alone fucsia morbido */
+}
+
+.popup-box h2 {
+    color: #db2777;                             /* titolo fucsia vivo */
+    font-size: 1.5rem;
+    border-left: none;
+    padding-left: 0;
+    margin-bottom: 0.75rem;
+}
+
+.popup-box p {
+    color: #3d2c35;                             /* testo scuro ben leggibile sul rosa chiaro */
+    font-size: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+#chiudi-popup {
+    background-color: #db2777;                  /* pulsante fucsia coordinato al titolo */
+    color: #ffffff;
+    border: none;
+    padding: 0.7rem 1.6rem;
+    border-radius: 0.375rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#chiudi-popup:hover {
+    background-color: #9d174d;                  /* lampone profondo al passaggio del mouse */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(219, 39, 119, 0.45);
+}
+
+/* 11. ADATTAMENTO SMARTPHONE E TABLET (MEDIA QUERY) Sotto i 768px (48rem) impila gli elementi in una colonna */
 /* Su smartphone le tappe si dispongono in verticale */
 @media (max-width: 48rem) {
   nav {
@@ -472,6 +553,12 @@ footer p {
     gap: 1rem;
   }
 
+  /* Nasconde il separatore verticale quando il menu va a capo su smartphone */
+  nav li.gruppo-pagine {
+     border-left: none;
+     padding-left: 0;
+  }
+   
   div.schema-percorso {
     flex-direction: column;
     align-items: stretch; 
@@ -496,4 +583,14 @@ footer p {
         overflow-x: auto;
         white-space: nowrap;
     }
+   
+  /* Adattamento compatto del popup su smartphone */
+  .popup-box {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .popup-box h2 {
+    font-size: 1.3rem;
+  }
+   
 }
